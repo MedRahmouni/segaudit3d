@@ -3,6 +3,7 @@
 # SegAudit3D
 
 [![PyPI version](https://img.shields.io/pypi/v/segaudit3d.svg)](https://pypi.org/project/segaudit3d/)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25884299.svg)](https://doi.org/10.5281/zenodo.25884299)
 
 **Did the model miss a small object or shift the entire mask?** SegAudit3D evaluates aligned 3D masks with overlap scores, physical surface distances, component recovery and case-level uncertainty. Use it from Python or the command line for research.
 
@@ -93,6 +94,12 @@ Case macro summaries retain counts of defined/undefined observations; sample SD,
 ## Why the averages differ
 
 Suppose one case has 9 true positives and no errors. A second has one missed voxel and no predicted foreground. Their mean Dice is 0.50. Pooling gives 18/19, about 0.947. The larger foreground dominates the pooled result.
+
+## Citation
+
+Rahmouni-Hassani, M., Ouanan, M., & Aksasse, B. (2027). *SegAudit3D* (version 1.0.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25884299](https://doi.org/10.5281/zenodo.25884299)
+
+[All versions](https://doi.org/10.5281/zenodo.25884298)
 
 ## Attribution and scope
 

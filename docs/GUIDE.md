@@ -17,6 +17,12 @@ Start with the [shifted cube](EXAMPLES.md) to see why two predictions with equal
 
 Record package version, grid preparation, label definitions, probability cutoff, component criterion and surface convention. Include the number of defined cases, aggregation method, bootstrap seed and resample count. Keep identifiable case IDs local.
 
+## Citation
+
+Rahmouni-Hassani, M., Ouanan, M., & Aksasse, B. (2027). *SegAudit3D* (version 1.0.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25884299](https://doi.org/10.5281/zenodo.25884299)
+
+[All versions](https://doi.org/10.5281/zenodo.25884298)
+
 ## Attribution and scope
 
 Mohammed Rahmouni-Hassani developed and maintains the software under BSD-3-Clause. Cite the source using CITATION.cff. Use the creator list on the archived version when citing the Zenodo research object.

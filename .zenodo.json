@@ -3,7 +3,7 @@
   "description": "Evaluate aligned 3D masks with explicit empty-mask handling, physical surface distances, component recovery, region coverage, threshold sweeps and case-level uncertainty. Includes a Python API, command-line interface and synthetic examples for research.",
   "license": "BSD-3-Clause",
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Rahmouni-Hassani, Mohammed",

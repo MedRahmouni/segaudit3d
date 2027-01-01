@@ -10,3 +10,20 @@ authors:
 - family-names: Rahmouni-Hassani
   given-names: Mohammed
   orcid: https://orcid.org/0009-0001-3369-2459
+
+preferred-citation:
+  type: software
+  title: "SegAudit3D: A Reusable Python Toolkit for Volumetric Segmentation Evaluation and Failure Auditing"
+  version: "1.0.1"
+  date-released: 2027-01-01
+  doi: "10.5281/zenodo.25884299"
+  authors:
+    - family-names: Rahmouni-Hassani
+      given-names: Mohammed
+      orcid: https://orcid.org/0009-0001-3369-2459
+    - family-names: Ouanan
+      given-names: Mohammed
+      orcid: https://orcid.org/0000-0001-7478-167X
+    - family-names: Aksasse
+      given-names: Brahim
+      orcid: https://orcid.org/0000-0001-5725-7745
