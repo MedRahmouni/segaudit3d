@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API | SegAudit3D</title><link rel="stylesheet" href="site.css"><link rel="icon" href="assets/logo.svg"></head><body>
+<header><a href="index.html"><img src="assets/logo.svg" alt="">SegAudit3D</a><span>User guide · 1.0.1</span></header><nav><a href="index.html" aria-current="false">Start</a><a href="install.html" aria-current="false">Install</a><a href="examples.html" aria-current="false">Examples</a><a href="cli.html" aria-current="false">CLI and reports</a><a href="api.html" aria-current="true">API</a><a href="math.html" aria-current="false">Metrics</a><a href="faq.html" aria-current="false">FAQ</a></nav>
+<main><h1>Public API</h1>
+<p>Use aligned finite 3D arrays with matching axes. Supply spacing in millimetres. Undefined ratios return None. See README for examples.</p>
+<h2>Counts</h2>
+<pre><code>Counts(tp: int, tn: int, fp: int, fn: int) -&gt; None
+</code></pre>
+<p>Counts(tp: int, tn: int, fp: int, fn: int)</p>
+<h2>counts</h2>
+<pre><code>counts(reference, prediction)
+</code></pre>
+<p>TP, TN, FP and FN.</p>
+<h2>binary_metrics</h2>
+<pre><code>binary_metrics(c)
+</code></pre>
+<p>None means undefined; both-empty Dice/IoU are undefined, not a perfect score.</p>
+<h2>audit_binary</h2>
+<pre><code>audit_binary(reference, prediction, spacing=None, *, dice_flag=0.6, components=False, component_min_coverage=0.1)
+</code></pre>
+<p>Binary overlap, optional surface distances and component measures.</p>
+<h2>label_coverage</h2>
+<pre><code>label_coverage(reference_labels, binary_prediction, labels)
+</code></pre>
+<p>Fraction of each reference region covered by a binary prediction, not region Dice.</p>
+<h2>audit_labels</h2>
+<pre><code>audit_labels(reference, prediction, labels, spacing=None, **kw)
+</code></pre>
+<p>Mutually exclusive label maps; separate classwise and whole-foreground audits.</p>
+<h2>threshold_sweep</h2>
+<pre><code>threshold_sweep(reference, probability, thresholds)
+</code></pre>
+<p>Same-case sweep, no threshold selection policy implied.</p>
+<h2>summarize</h2>
+<pre><code>summarize(values, *, n_resamples=10000, seed=42, confidence=0.95)
+</code></pre>
+<p>Descriptive statistics and percentile interval.</p>
+<h2>paired_difference</h2>
+<pre><code>paired_difference(first, second, **kw)
+</code></pre>
+<p>Inputs are mappings keyed by exactly the same case IDs. Complete-pair analysis.</p>
+<h2>summarize_binary</h2>
+<pre><code>summarize_binary(rows, *, n_resamples=10000, seed=42)
+</code></pre>
+<p>Case and pooled metrics.</p></main>
+<footer><a href="https://github.com/MedRahmouni/SegAudit3D">GitHub</a><a href="https://pypi.org/project/segaudit3d/">PyPI</a> Research use only · BSD-3-Clause</footer></body></html>

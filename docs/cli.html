@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CLI and reports | SegAudit3D</title><link rel="stylesheet" href="site.css"><link rel="icon" href="assets/logo.svg"></head><body>
+<header><a href="index.html"><img src="assets/logo.svg" alt="">SegAudit3D</a><span>User guide · 1.0.1</span></header><nav><a href="index.html" aria-current="false">Start</a><a href="install.html" aria-current="false">Install</a><a href="examples.html" aria-current="false">Examples</a><a href="cli.html" aria-current="true">CLI and reports</a><a href="api.html" aria-current="false">API</a><a href="math.html" aria-current="false">Metrics</a><a href="faq.html" aria-current="false">FAQ</a></nav>
+<main><h1>Run a synthetic audit</h1>
+<p>From a <a href="https://github.com/MedRahmouni/SegAudit3D">source checkout</a> run the following commands in a fresh environment.</p>
+<pre><code>python -m pip install .
+python examples/generate_demo.py synthetic_inputs
+segaudit3d synthetic_inputs/manifest.csv --output synthetic_audit --components --n-resamples 1000
+python -m unittest discover -s tests -v
+</code></pre>
+<p>All demo volumes are synthetic. Output folders must not already exist. A CSV input manifest contains case_id, reference, prediction and optional sx_mm, sy_mm, sz_mm (all or none). Relative paths resolve against the manifest folder. Outputs are case_metrics.csv and summary.json, with optional regional_coverage.csv and threshold_sweep.csv. Case IDs are intentionally retained locally; do not distribute identifiable inputs or outputs.</p>
+<h2>Choose a mode</h2>
+<ul>
+<li>Binary inputs: exact 0/1 reference and prediction.</li>
+<li>Probability inputs: use --mode probability --threshold 0.5 --sweep 0.3 0.5 0.7. Classification uses &gt;= threshold. Select thresholds on a designated development cohort, never on the final evaluation cohort.</li>
+<li>Multiclass inputs: --mode labels --labels 1 2 4; each label plus union is evaluated. Supply all present positive labels; zero means background.</li>
+<li>Regional coverage: --mode coverage --labels 1 2 4; prediction is binary whole foreground, reference has mutually exclusive integer labels. Coverage is TP within that reference region / reference region voxels, which measures recall only.</li>
+<li>NPY arrays require aligned axes/shapes and explicit physical spacing for distances. Optional NIfTI loading: install source with .[nifti]; affines must match after unit conversion, axes must be orthogonal, no implicit resampling or silent geometry inference. </li>
+</ul>
+<h2>Read the output</h2>
+<pre><code class="language-csv">case_id,reference,prediction,sx_mm,sy_mm,sz_mm
+SYN-0,ref-0.npy,pred-0.npy,1,1,2
+</code></pre>
+<p>The first demo pair is identical. Check for Dice 1 and HD95 0 in <code>case_metrics.csv</code>. The next two spheres shrink and move sideways. Inspect their signed volume errors before opening <code>summary.json</code>. A single average hides which case lost the most foreground.</p></main>
+<footer><a href="https://github.com/MedRahmouni/SegAudit3D">GitHub</a><a href="https://pypi.org/project/segaudit3d/">PyPI</a> Research use only · BSD-3-Clause</footer></body></html>

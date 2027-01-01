@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install | SegAudit3D</title><link rel="stylesheet" href="site.css"><link rel="icon" href="assets/logo.svg"></head><body>
+<header><a href="index.html"><img src="assets/logo.svg" alt="">SegAudit3D</a><span>User guide · 1.0.1</span></header><nav><a href="index.html" aria-current="false">Start</a><a href="install.html" aria-current="true">Install</a><a href="examples.html" aria-current="false">Examples</a><a href="cli.html" aria-current="false">CLI and reports</a><a href="api.html" aria-current="false">API</a><a href="math.html" aria-current="false">Metrics</a><a href="faq.html" aria-current="false">FAQ</a></nav>
+<main><h1>Installation</h1>
+<p>Use Python 3.10 or later in a fresh virtual environment. The core package installs NumPy and SciPy. Add the NIfTI extra for NiBabel.</p>
+<pre><code class="language-sh">python -m pip install &quot;segaudit3d[nifti]==1.0.1&quot;
+segaudit3d --help
+</code></pre>
+<p>For NumPy arrays alone, use <code>python -m pip install segaudit3d</code>.</p>
+<h2>Offline installation</h2>
+<p>On a connected machine with the same platform and Python version, run <code>python -m pip download --only-binary=:all: -d wheelhouse "segaudit3d[nifti]==1.0.1"</code>. Transfer the directory and run <code>python -m pip install --no-index --find-links wheelhouse "segaudit3d[nifti]==1.0.1"</code> from its parent.</p></main>
+<footer><a href="https://github.com/MedRahmouni/SegAudit3D">GitHub</a><a href="https://pypi.org/project/segaudit3d/">PyPI</a> Research use only · BSD-3-Clause</footer></body></html>

@@ -3,7 +3,7 @@ message: For source code use this citation. For the scholarly archive use its Ze
   creator list.
 title: 'SegAudit3D: A Reusable Python Toolkit for Volumetric Segmentation Evaluation
   and Failure Auditing'
-version: 1.0.0
+version: 1.0.1
 type: software
 license: BSD-3-Clause
 authors:

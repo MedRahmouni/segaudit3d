@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.repository == 'MedRahmouni/segaudit3d' && github.event.release.tag_name == 'v1.0.0' && !github.event.release.prerelease
+    if: github.repository == 'MedRahmouni/SegAudit3D' && github.event.release.tag_name == 'v1.0.1' && !github.event.release.prerelease
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -21,7 +21,7 @@ jobs:
           twine check --strict dist/*
           for f in dist/*.whl dist/*.tar.gz; do
             python -m pip install --force-reinstall "$f"
-            python -c "import segaudit3d as s; assert s.__version__ == '1.0.0'"
+            python -c "import segaudit3d as s; assert s.__version__ == '1.0.1'"
             python -m unittest discover -s tests
           done
           sha256sum dist/*

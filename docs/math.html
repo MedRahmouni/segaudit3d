@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metrics | SegAudit3D</title><link rel="stylesheet" href="site.css"><link rel="icon" href="assets/logo.svg"></head><body>
+<header><a href="index.html"><img src="assets/logo.svg" alt="">SegAudit3D</a><span>User guide · 1.0.1</span></header><nav><a href="index.html" aria-current="false">Start</a><a href="install.html" aria-current="false">Install</a><a href="examples.html" aria-current="false">Examples</a><a href="cli.html" aria-current="false">CLI and reports</a><a href="api.html" aria-current="false">API</a><a href="math.html" aria-current="true">Metrics</a><a href="faq.html" aria-current="false">FAQ</a></nav>
+<main><h1>Metric conventions</h1>
+<p>Counts use integer TP/TN/FP/FN. Dice = 2TP/(2TP+FP+FN), IoU = TP/(TP+FP+FN). Precision, sensitivity, specificity, accuracy, balanced accuracy, signed relative volume error and volume ratio are unsmoothed. Undefined denominators are null, including both-empty Dice. Empty surface cases have null physical distances and an explicit status; no distance penalty is invented.</p>
+<h2>Surface distances</h2>
+<p>HD95 is the maximum of directional 95th percentiles of distance between six-connected boundary voxel centers, and ASSD is the mean of pooled directional distances (not area-weighted). Report this convention; other implementations can differ.</p>
+<h2>Component recovery</h2>
+<p>Component recovery is the proportion of six-connected reference components meeting minimum overlap coverage (default 0.1), not one-to-one lesion detection. Low Dice flags are descriptive (default strict &lt;0.60).</p>
+<h2>Cohort summaries</h2>
+<p>Case macro summaries retain counts of defined/undefined observations; sample SD, percentiles and case-resampled percentile confidence intervals with seeded NumPy RNG are reported for defined values. Pooled metrics sum integer confusion counts first. Paired-difference API rejects inconsistent case IDs. Cases, not voxels, are bootstrap units; this does not correct for selection bias or dependence among cases.</p>
+<h2>Why the averages differ</h2>
+<p>Suppose one case has 9 true positives and no errors. A second has one missed voxel and no predicted foreground. Their mean Dice is 0.50. Pooling gives 18/19, about 0.947. The larger foreground dominates the pooled result.</p></main>
+<footer><a href="https://github.com/MedRahmouni/SegAudit3D">GitHub</a><a href="https://pypi.org/project/segaudit3d/">PyPI</a> Research use only · BSD-3-Clause</footer></body></html>

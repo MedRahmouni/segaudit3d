@@ -11,7 +11,7 @@ from .metrics import (
 )
 from .statistics import paired_difference, summarize, summarize_binary
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = [
     "Counts",
     "audit_binary",
