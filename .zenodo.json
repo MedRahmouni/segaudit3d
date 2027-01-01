@@ -1,0 +1,27 @@
+{
+  "title": "SegAudit3D: A Reusable Python Toolkit for Volumetric Segmentation Evaluation and Failure Auditing",
+  "description": "Evaluate aligned 3D masks with explicit empty-mask handling, physical surface distances, component recovery, region coverage, threshold sweeps and case-level uncertainty. Includes a Python API, command-line interface and synthetic examples for research.",
+  "license": "BSD-3-Clause",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Rahmouni-Hassani, Mohammed",
+      "orcid": "0009-0001-3369-2459"
+    },
+    {
+      "name": "Ouanan, Mohammed",
+      "orcid": "0000-0001-7478-167X"
+    },
+    {
+      "name": "Aksasse, Brahim",
+      "orcid": "0000-0001-5725-7745"
+    }
+  ],
+  "keywords": [
+    "medical imaging",
+    "segmentation",
+    "reproducibility",
+    "surface distance"
+  ]
+}

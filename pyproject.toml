@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "segaudit3d"
+version = "1.0.0"
+description = "Research-only volumetric segmentation evaluation and failure audit toolkit"
+authors = [{name="Mohammed Rahmouni-Hassani"}]
+maintainers = [{name="Mohammed Rahmouni-Hassani"}]
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+keywords = ["segmentation", "medical imaging", "HD95", "Dice", "volumetric evaluation"]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2"]
+[project.optional-dependencies]
+nifti = ["nibabel>=5.2,<6"]
+[project.scripts]
+segaudit3d = "segaudit3d.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[project.urls]
+Repository = "https://github.com/MedRahmouni/segaudit3d"
+Issues = "https://github.com/MedRahmouni/segaudit3d/issues"

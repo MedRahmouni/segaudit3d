@@ -1,0 +1,1 @@
+Report security issues privately through GitHub security advisories when enabled. Never include credentials or identifiable data. Only load trusted local manifests and volumes. Treat outputs as sensitive.

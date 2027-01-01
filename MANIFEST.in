@@ -1,0 +1,4 @@
+include API.md
+recursive-include examples *.py
+recursive-include tests *.py
+include CITATION.cff Quickstart.ipynb CHANGELOG.md

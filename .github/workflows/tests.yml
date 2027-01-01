@@ -1,0 +1,22 @@
+name: Synthetic validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.12', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[nifti]"
+      - run: python -m unittest discover -s tests
+      - run: python examples/generate_demo.py demo
+      - run: python -m segaudit3d demo/manifest.csv --output results --components
+      - run: python -m pip install ruff
+      - run: ruff check src tests examples
