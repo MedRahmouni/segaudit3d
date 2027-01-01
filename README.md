@@ -2,7 +2,18 @@
 
 Evaluate aligned 3D masks with explicit empty-mask handling, physical surface distances, component recovery, region coverage, threshold sweeps and case-level uncertainty. Includes a Python API, command-line interface and synthetic examples for research.
 
-## Quick start
+[Documentation](https://medrahmouni.github.io/segaudit3d/) · [PyPI](https://pypi.org/project/segaudit3d/1.0.0/) · [Release notes](https://github.com/MedRahmouni/segaudit3d/releases/tag/v1.0.0)
+
+## Install from PyPI
+
+```sh
+python -m pip install "segaudit3d[nifti]==1.0.0"
+segaudit3d --help
+```
+
+Omit `[nifti]` for NumPy-only inputs.
+
+## Quick start from source
 Python 3.10+, NumPy and SciPy. From the source root run the following commands in a new virtual environment.
     
     python -m pip install .
